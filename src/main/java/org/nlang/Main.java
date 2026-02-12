@@ -3,10 +3,12 @@ package org.nlang;
 import org.nlang.err.Err;
 import org.nlang.lexer.Lexer;
 import org.nlang.lexer.Token;
+import org.nlang.parser.BytecodeCompiler;
 import org.nlang.parser.Environment;
 import org.nlang.parser.ASTNode;
-import org.nlang.parser.FunctionDefinitionNode;
 import org.nlang.parser.Parser;
+import org.nlang.vm.BytecodeFunction;
+import org.nlang.vm.VirtualMachine;
 
 import java.io.IOException;
 import java.nio.charset.Charset;
@@ -18,6 +20,7 @@ import java.util.Scanner;
 public class Main {
 
     private static Environment env;
+    private static final VirtualMachine VM = new VirtualMachine();
 
     public static void main(String[] args) {
 
@@ -74,14 +77,9 @@ public class Main {
             List<Token> tokens = lexer.tokenize();
             Parser parser = new Parser(tokens);
             List<ASTNode> statements = parser.parse();
-            for (ASTNode stmt : statements) {
-                if (stmt instanceof FunctionDefinitionNode node) {
-                    env.addFunction(node);
-                    continue;
-                }
-                stmt.evaluate(env);
-
-            }
+            BytecodeCompiler compiler = new BytecodeCompiler();
+            BytecodeFunction program = compiler.compile(statements);
+            VM.execute(program, env);
 
         } catch (Exception e) {
             System.err.println("Error: " + e.getMessage());

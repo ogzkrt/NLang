@@ -5,11 +5,11 @@ import org.nlang.lexer.Token;
 import java.util.List;
 
 public class FunctionDefinitionNode extends ASTNode {
-    private final List<Token> parameters;
+    private final List<Param> parameters;
     private final List<ASTNode> body;
     public final Token name;
 
-    public FunctionDefinitionNode(Token name, List<Token> parameters, List<ASTNode> body) {
+    public FunctionDefinitionNode(Token name, List<Param> parameters, List<ASTNode> body) {
         this.parameters = parameters;
         this.name = name;
         this.body = body;
@@ -27,7 +27,8 @@ public class FunctionDefinitionNode extends ASTNode {
 
         final Environment localEnvironment = new Environment(environment);
         for (int i = 0; i < parameters.size(); i++) {
-            localEnvironment.defineVariable(parameters.get(i), arguments.get(i));
+            Param p = parameters.get(i);
+            localEnvironment.defineVariable(p.name, arguments.get(i));
         }
         EvalResult result;
         for (ASTNode expr : body) {
@@ -40,6 +41,14 @@ public class FunctionDefinitionNode extends ASTNode {
             }
         }
         return null;
+    }
+
+    public List<Param> getParameters() {
+        return parameters;
+    }
+
+    public List<ASTNode> getBody() {
+        return body;
     }
 
 }

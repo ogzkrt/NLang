@@ -120,23 +120,32 @@ public class Parser {
         consume(TokenType.FUNC, "function should start with func keyword");
         Token name = consume(TokenType.IDENTIFIER, "function  should have a name");
         consume(TokenType.LPAREN, "Expecting '(' after function name");
-        List<Token> parameters = parseParameters();
+        List<Param> parameters = parseParameters();
         BlockNode astNode = parseBlock();
         return new FunctionDefinitionNode(name, parameters, astNode.getExpressions());
     }
 
-    private List<Token> parseParameters() {
-        List<Token> parameters = new ArrayList<>();
+    private List<Param> parseParameters() {
+        List<Param> parameters = new ArrayList<>();
         if (!check(TokenType.RPAREN)) {
-            parameters.add(consume(TokenType.IDENTIFIER, "error while reading func parameter"));
+            parameters.add(parseParameter());
             while (match(TokenType.COMMA)) {
-                parameters.add(consume(TokenType.IDENTIFIER, "error while reading func parameter"));
+                parameters.add(parseParameter());
             }
             consume(TokenType.RPAREN, "Expecting ')' after function parameters");
         } else {
             consume(TokenType.RPAREN, "Expecting ')' for function def");
         }
         return parameters;
+    }
+
+    private Param parseParameter() {
+        boolean isOut = false;
+        if (match(TokenType.OUT)) {
+            isOut = true;
+        }
+        Token name = consume(TokenType.IDENTIFIER, "error while reading func parameter");
+        return new Param(name, isOut);
     }
 
     private ASTNode parseVarDeclaration() {

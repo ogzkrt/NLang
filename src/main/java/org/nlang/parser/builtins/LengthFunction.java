@@ -6,17 +6,18 @@ import org.nlang.parser.ASTNode;
 import org.nlang.parser.Environment;
 import org.nlang.parser.EvalResult;
 import org.nlang.parser.FunctionDefinitionNode;
+import org.nlang.parser.Param;
 import java.util.ArrayList;
 import java.util.List;
 
 public class LengthFunction {
 
     private final List<ASTNode> lengthBody = getAstNodes();
-    private final List<Token> parameters = new ArrayList<>();
+    private final List<Param> parameters = new ArrayList<>();
     private final FunctionDefinitionNode nLangFunction;
 
     public LengthFunction() {
-        parameters.add(new Token(Token.TokenType.IDENTIFIER, "len", 0, 0, 0));
+        parameters.add(new Param(new Token(Token.TokenType.IDENTIFIER, "len", 0, 0, 0), false));
         nLangFunction = new FunctionDefinitionNode(
                 new Token(Token.TokenType.IDENTIFIER, "len", 0, 0, 0),
                 parameters, lengthBody

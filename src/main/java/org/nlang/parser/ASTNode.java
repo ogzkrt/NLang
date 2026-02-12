@@ -107,7 +107,7 @@ class CallNode extends ASTNode {
     public EvalResult evaluate(Environment env) {
 
         if (callee == null) {
-            FunctionDefinitionNode func = (FunctionDefinitionNode) env.getFunction(name);
+            FunctionDefinitionNode func = env.getFunctionDefinition(name);
             List<Object> evaluatedArguments = new ArrayList<>();
             for (ASTNode argument : arguments) {
                 evaluatedArguments.add(argument.evaluate(env).result);

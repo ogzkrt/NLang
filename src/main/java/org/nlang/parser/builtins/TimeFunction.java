@@ -5,6 +5,7 @@ import org.nlang.parser.ASTNode;
 import org.nlang.parser.Environment;
 import org.nlang.parser.EvalResult;
 import org.nlang.parser.FunctionDefinitionNode;
+import org.nlang.parser.Param;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -23,7 +24,7 @@ public class TimeFunction {
         });
         nLangFunction = new FunctionDefinitionNode(
                 new Token(Token.TokenType.IDENTIFIER, "time", 0, 0, 0),
-                new ArrayList<>(), body
+                new ArrayList<Param>(), body
         );
     }
 
